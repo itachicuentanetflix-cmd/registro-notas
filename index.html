@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mis Notas"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi Registro de Inicial</title><meta name="claude:search" content="Registro de notas para aula de inicial en el celular. Se anotan notas con botones grandes y se calculan promedios, consolidados y el registro final.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e5;--c:#fff;--t:#17324d;--k:#17324d;--p:#0f8b8d;--l:#d8e6ea}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1f30;--c:#1a3047;--t:#f2f8ff;--k:#05101b;--l:#35526e}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:700 15px Nunito,system-ui;background:radial-gradient(#f4a2612e 2px,transparent 3px) 0 0/26px 26px,var(--bg);color:var(--t);padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+header{background:var(--p);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 20px;border-bottom:4px solid var(--k);border-radius:0 0 30px 30px;display:flex;justify-content:space-between;align-items:center}
+h1,h2{font-family:Fredoka,system-ui}h1{font-size:25px}h2{font-size:20px;margin:16px 0 10px}header span{font-size:46px}
+main{padding:12px 14px;max-width:600px;margin:auto}
+button,select,textarea{font:inherit;color:var(--t);background:var(--c);border:2.5px solid var(--k);border-radius:16px;padding:10px;box-shadow:0 3px 0 var(--k)}
+button:active{transform:translateY(3px);box-shadow:none}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:112px;padding:12px;text-align:left;font:700 17px Fredoka,system-ui;color:#17324d;border-radius:24px;box-shadow:0 5px 0 var(--k)}
+.big i{font-style:normal;font-size:30px;background:#fff;border-radius:50%;width:50px;height:50px;display:grid;place-items:center}
+.hero{width:100%;background:#ffd166;color:#17324d;text-align:left;padding:16px;border-radius:24px}
+.hero b{display:block;font:700 22px Fredoka,system-ui}
+.bar{height:14px;background:#fff;border:2px solid #17324d;border-radius:9px;overflow:hidden;margin:8px 0}.bar u{display:block;height:100%;background:#ef476f}
+.bims{display:flex;gap:7px;margin:8px 0 12px}.bims button{flex:1;padding:8px 2px}
+.on{background:var(--p)!important;color:#fff!important}
+.row{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;text-align:left;padding:8px 12px}.row span{flex:1}.row>b{font:700 22px Fredoka}
+.row em{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#17324d;font-size:13px;flex:none}
+.row.on{background:#ffd166!important;color:#17324d!important}
+.list{padding-bottom:230px}
+.pad{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--c);border-top:3px solid var(--k);border-radius:24px 24px 0 0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pad b{grid-column:1/-1;text-align:center;font:700 17px Fredoka}.pad button{padding:8px 0;border-radius:12px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;background:var(--c);border:2.5px solid var(--k);border-radius:26px;padding:6px;max-width:580px;margin:auto;z-index:2}
+nav button{flex:1;border:0;box-shadow:none;font-size:12px;padding:5px}nav i{display:block;font-style:normal;font-size:22px}
+.pod{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px;text-align:center}.pod div{flex:1;border:2.5px solid var(--k);border-radius:18px 18px 8px 8px;padding:8px 4px;color:#17324d;font-size:12px}.pod i{display:block;font-style:normal;font-size:34px}.pod b{display:block;font:700 18px Fredoka}
+.wrap{overflow:auto;max-height:70vh;background:var(--c);border:2.5px solid var(--k);border-radius:16px}
+table{border-collapse:collapse;white-space:nowrap;width:100%}td,th{border:1px solid var(--l);padding:8px;text-align:center}
+th{position:sticky;top:0;background:var(--c)}td:first-child,th:first-child{position:sticky;left:0;background:var(--c);text-align:left}th:first-child{z-index:1}
+.AD{color:#059669}.A{color:#3b82f6}.B{color:#d97706}.C,button.C{color:#e11d48}
+textarea{width:100%;height:220px}.full{width:100%;margin-top:14px}
+</style></head><body><header><div><h1>¡Hola, Miss Carmen!</h1>Inicial 5 años · Rey Salomón</div><span>🦉</span></header><div id="es" style="text-align:center;padding:6px;font-size:13px"></div><main id="m"></main><nav id="nv"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const D={"alumnos": [], "cursos": {"Matemática": ["EX. MEN.", "EX. BIM.", "PARTIC.", "CUAD.", "LIB."], "Comunicación": ["EX. MEN.", "EX. BIM.", "PARTIC.", "CUAD.", "LIB.", "C. POESÍA"], "Trazos": ["EX. BIM.", "PARTIC.", "CUAD.", "LIB."], "Religión": ["EX. BIM.", "PARTIC.", "CUAD."], "Ciencia": ["EX. MEN.", "EX. BIM.", "PARTIC.", "CUAD.", "LIB.", "Vis. De Est.", "EXPOSICIÓN"], "Plan lector": ["EX. BIM.", "PARTIC.", "CUAD."], "Computación": ["EX. BIM.", "PARTIC.", "CUAD."], "Inglés": ["EX. MEN.", "EX. BIM.", "PARTIC.", "CUAD.", "LIB."], "Personal social": ["EX. MEN.", "EX. BIM.", "PARTIC.", "CUAD.", "LIB.", "Desfile", "CULTURA"], "Arte": ["PLASTILINA", "EX. BIM.", "TALENTO FAMILIAR", "PARTIC."], "Danza": ["NOTA"], "Psicomotricidad": ["NOTA"], "Mini Chef": ["NOTA"]}, "notas": {}, "cons": {}, "fin": {}};
+const R=['I','II','III','IV'],CON=['Responsabilidad','Puntualidad','Orden e higiene','Compañerismo'];
+const T={men:['📝','Examen mensual','#fbcfe8',['EX. MEN.']],bim:['📅','Examen bimestral','#bfdbfe',['EX. BIM.']],con:['🏆','Evaluación continua','#bbf7d0',['PARTIC.','CUAD.','LIB.']],otr:['⭐','Otros registros','#fde68a',['C. POESÍA','CULTURA','PLASTILINA','TALENTO FAM.','NOTA']],cta:['💛','Conducta','#fecaca',CON],mer:['🥇','Orden de mérito','#fed7aa'],xls:['📥','Descargar Excel','#99f6e4'],sim:['🎯','Simulacro','#c7d2fe'],cons:['📊','Consolidado','#ddd6fe'],fin:['🎓','Registro final','#a5f3fc'],aj:['⚙️','Alumnos y respaldo','#e5e7eb']};
+let S={n:D.alumnos,v:D.notas},bim=3,view=['home'],cur=0,letras=false;
+try{const x=localStorage.getItem('reg');if(x){S=JSON.parse(x);if(S.ver!=2)S.v={...D.notas,...S.v}}}catch(e){}S.ver=2;S.e=S.e||{};S.sim=S.sim||{};
+let alerta='',clave='',version=0,reloj,enviando=false,sucio=false;
+const estado=t=>{document.getElementById('es').textContent=t};
+const api=(o={})=>fetch('/api/datos',{...o,headers:{'x-clave':encodeURIComponent(clave),'content-type':'application/json'}});
+function save(){sucio=true;estado('⏳ Guardando…');clearTimeout(reloj);reloj=setTimeout(enviar,1200)}
+async function enviar(){if(enviando)return;enviando=true;sucio=false;
+try{const r=await api({method:'PUT',body:JSON.stringify({datos:S,version})});
+if(r.status==409){alert('Se anotaron notas desde otro equipo. Se cargarán las más nuevas; revisa tu último cambio.');await traer()}
+else if(!r.ok)throw 0;else{version=(await r.json()).version;estado('✅ Guardado')}}
+catch(e){sucio=true;estado('⚠️ Sin guardar. No cierres la página, revisa tu internet');clearTimeout(reloj);reloj=setTimeout(enviar,5000)}
+enviando=false;if(sucio){clearTimeout(reloj);reloj=setTimeout(enviar,1200)}}
+async function traer(){const r=await api();const j=await r.json();if(!r.ok)throw j.error;S=j.datos;version=j.version;sucio=false;estado('✅ Guardado');draw()}
+async function entrar(c){clave=c;try{await traer();try{localStorage.setItem('clave',c)}catch(e){}}catch(e){pedir(typeof e=='string'?e:'No hay conexión')}}
+function pedir(msg=''){nv.style.display='none';m.innerHTML=`<h2>Escribe tu clave</h2><input id="cl" type="password" class="full" style="font:inherit;padding:14px;border-radius:16px">${btn('Entrar','entrar(cl.value)','full on')}<p class="C">${msg}</p>`}
+addEventListener('beforeunload',e=>{if(sucio||enviando)e.preventDefault()});
+const key=(c,k,n)=>[bim,c,k,n].join('|'),get=(c,k,n,b=bim)=>S.v[[b,c,k,n].join('|')];
+const prom=(c,n,b=bim)=>{const a=D.cursos[c].map(k=>get(c,k,n,b)).filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+const red=p=>p==null?null:Math.round(p+1e-9);
+const let_=x=>x==null?'':x>=18?'AD':x>=14?'A':x>=11?'B':'C';
+const nota=(c,n,b)=>b<3&&!S.limpio&&!S.e[[b,c,n].join('|')]?(S.cons||D.cons)[b+'|'+c+'|'+n]??null:red(prom(c,n,b));
+const VAL={AD:20,A:16,B:12,C:8},QS=()=>Object.keys(D.cursos).filter(c=>c!='Mini Chef');
+const puesto=(t,l)=>1+new Set(l.filter(y=>y>t)).size;
+function filas(b){const f=S.n.map(n=>{const a=QS().map(c=>nota(c,n,b)),k=CON.map(x=>get('Conducta',x,n,b)??null),p1=a.reduce((s,x)=>s+x,0),p2=k.reduce((s,x)=>s+x,0);return{n,a,k,p1,p2,t:p1+p2}});
+const usa=f[0]?[...f[0].a,...f[0].k].map((_,i)=>f.some(x=>[...x.a,...x.k][i]!=null)):[];
+f.forEach(x=>{x.falta=[...x.a,...x.k].some((y,i)=>usa[i]&&y==null);x.m=x.t?puesto(x.t,f.map(y=>y.t)):''});return f}
+function anual(c,n){const l=R.map((_,b)=>let_(nota(c,n,b))||(S.limpio?'':(S.fin||D.fin)[n]?.[c]?.[b]??''));if(b3(c,n))l[3]=b3(c,n);const a=l.filter(x=>x).map(x=>VAL[x]);return[...l,let_(a.length?a.reduce((s,x)=>s+x,0)/a.length:null)]}
+const b3=(c,n)=>let_(nota(c,n,3));
+const sp=l=>`<b class="${l}">${l||'–'}</b>`;
+const btn=(t,a,cl='')=>`<button class="${cl}" onclick="${a}">${t}</button>`;
+function borrar(){try{localStorage.setItem('reg_antes',JSON.stringify(S))}catch(e){alerta='No hay espacio para guardar una copia, así que no se borró nada.';return draw()}S={n:S.n,cons:S.cons,fin:S.fin,v:{},e:{},sim:{},ver:2,limpio:1};save();go('home')}
+function deshacer(){try{const x=localStorage.getItem('reg_antes');if(x){S=JSON.parse(x);S.sim=S.sim||{};save();localStorage.removeItem('reg_antes')}}catch(e){}go('home')}
+const hayCopia=()=>{try{return!!localStorage.getItem('reg_antes')}catch(e){return false}};
+let verM=false;
+const simL=b=>{const f=S.n.map(n=>({n,t:S.sim[b+'|'+n]})).filter(x=>x.t!=null).sort((a,c)=>c.t-a.t);f.forEach(x=>x.m=puesto(x.t,f.map(y=>y.t)));return f};
+function ps(x){const i=bim+'|'+S.n[cur];x==null?delete S.sim[i]:S.sim[i]=x;save();if(cur<S.n.length-1)cur++;draw();document.getElementById('s'+cur).scrollIntoView({block:'center'})}
+function go(...v){view=v;cur=0;draw();scrollTo(0,0)}
+function put(x){const[_,t,c,k]=view,i=key(c,k,S.n[cur]);x==null?delete S.v[i]:S.v[i]=x;S.e[[bim,c,S.n[cur]].join('|')]=1;save();if(cur<S.n.length-1)cur++;draw();document.getElementById('s'+cur).scrollIntoView({block:'center',behavior:'smooth'})}
+const es=(t,k)=>t=='otr'?!['men','bim','con'].some(x=>T[x][3].includes(k)):T[t][3].includes(k);
+let tabla=[];
+function grid(h,rows){tabla=[h,...rows];return `<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i?x:''}">${x??''}</td>`).join('')}</tr>`).join('')}</table></div>`+btn('📋 Copiar para pegar en Excel','copiar(this)','full on')}
+function copiar(b){const s=tabla.map(r=>r.map(x=>x??'').join('\t')).join('\n');navigator.clipboard.writeText(s).then(()=>b.textContent='✅ Copiado',()=>b.textContent='No se pudo copiar')}
+const av=(n,i)=>`<em style="background:hsl(${i*47%360} 80% 80%)">${n.split(' ').slice(0,2).map(x=>x[0]).join('')}</em>`;
+function podio(l){return '<div class="pod">'+[[2,'🥈',118,'#dbe4ee'],[1,'🥇',150,'#ffd166'],[3,'🥉',100,'#f6b98a']].map(([p,e,h,c])=>{const g=l.filter(x=>x.m==p);return g.length?`<div style="min-height:${h}px;background:${c}"><i>${e}</i><b>${g[0].t} pts</b>${g.map(x=>x.n.split(' ')[0]+' '+(x.n.split(' ')[1]||'')).join('<br>')}</div>`:''}).join('')+'</div>'}
+const tile=i=>{const x=T[i];return `<button class="big" style="background:${x[2]}" onclick="go('${i=='cta'?'est':['cons','fin','aj','mer','xls','sim'].includes(i)?i:'curso'}','${i}'${i=='cta'?",'Conducta'":''})"><i>${x[0]}</i>${x[1]}</button>`};
+function draw(){
+const[v,t,c,k]=view,cs=Object.keys(D.cursos);
+let h=['home','res','aj'].includes(v)?'':btn('‹ Inicio',"go('home')");
+if(!['fin','aj','xls','del'].includes(v))h+=`<div class="bims" style="margin-top:8px">${R.map((r,i)=>btn(r+' Bim',`bim=${i};draw()`,i==bim?'on':'')).join('')}</div>`;
+if(v=='home'){if(!S.n.length)h+=btn('👉 Primero carga tus datos aquí',"go('aj')",'full on');const f=filas(bim),ok=f.filter(x=>x.t&&!x.falta).length,top=f.filter(x=>x.m==1);
+h+=`<button class="hero" onclick="go('mer')"><b>${R[bim]} Bimestre</b>${ok} de ${f.length} alumnos con notas completas<div class="bar"><u style="width:${f.length?ok/f.length*100:0}%"></u></div>${top.length?'🏆 Primer puesto: '+top.map(x=>x.n).join(', '):'Aún no hay puestos. ¡Empieza a anotar!'}</button><h2>¿Qué vas a calificar hoy?</h2><div class="g">${['men','bim','con','otr','cta','sim'].map(tile).join('')}</div>`}
+if(v=='res')h+=`<h2>Tus resultados</h2><div class="g">${['cons','mer','fin','xls'].map(tile).join('')}</div>`;
+if(v=='del')h+=`<h2>¿Borrar todos los registros?</h2><p>Se borran las notas de los 4 bimestres, conducta y simulacros. La lista de alumnos se queda.</p>${btn('Sí, borrar todo','borrar()','full C')}${btn('No, volver',"go('home')",'full on')}`;
+if(v=='sim'){h+=`<h2>🎯 Simulacro ${R[bim]} Bimestre (0 a 40)</h2><div class="bims">${btn('✏️ Anotar','verM=false;draw()',verM?'':'on')}${btn('🥇 Orden de mérito','verM=true;draw()',verM?'on':'')}</div>`;
+h+=verM?podio(simL(bim))+grid(['Alumno','Puesto','Puntaje'],simL(bim).map(x=>[x.n,x.m+'°',x.t])):`<div class="list" style="padding-bottom:340px">${S.n.map((n,i)=>`<button id="s${i}" class="row ${i==cur?'on':''}" onclick="cur=${i};draw()">${av(n,i)}<span>${n}</span><b>${S.sim[bim+'|'+n]??'–'}</b></button>`).join('')}</div><div class="pad" style="grid-template-columns:repeat(7,1fr)"><b>${S.n[cur]}</b>${Array.from({length:41},(_,i)=>btn(i,`ps(${i})`)).join('')}${btn('⌫','ps(null)')}</div>`}
+if(v=='curso')h+=`<h2>${T[t][1]}: elige el curso</h2><div class="g">${cs.filter(c=>D.cursos[c].some(k=>es(t,k))).map(c=>btn(c,`go('est','${t}','${c}')`)).join('')}</div>`;
+if(v=='est'){const ks=t=='cta'?CON:D.cursos[c].filter(k=>es(t,k)),kk=k||ks[0];view[3]=kk;
+const hechos=S.n.filter(n=>get(c,kk,n)!=null).length;
+h+=`<h2>${c} · ${hechos} de ${S.n.length} anotados</h2><div class="bims" style="flex-wrap:wrap">${ks.map(x=>btn(x,`go('est','${t}','${c}','${x}')`,x==kk?'on':'')).join('')}</div><div class="list">${S.n.map((n,i)=>`<button id="s${i}" class="row ${i==cur?'on':''}" onclick="cur=${i};draw()">${av(n,i)}<span>${n}</span><b>${get(c,kk,n)??'–'}</b></button>`).join('')}</div><div class="pad"><b>${S.n[cur]}</b>${Array.from({length:16},(_,i)=>btn(i+5,`put(${i+5})`)).join('')}${btn('⌫','put(null)')}${btn('⏭','cur=Math.min(cur+1,S.n.length-1);draw()')}</div>`}
+if(v=='cons'){h+=`<h2>Consolidado ${R[bim]} Bimestre</h2><div class="bims">${btn('🔢 En números','letras=false;draw()',letras?'':'on')}${btn('🔤 En letras','letras=true;draw()',letras?'on':'')}</div>`;
+h+=grid(['Alumno',...QS(),...(letras?[]:['Puntaje 1',...CON,'Puntaje 2','Puntaje final'])],filas(bim).map(x=>[x.n,...x.a.map(y=>letras?let_(y):y),...(letras?[]:[x.p1||'',...x.k,x.p2||'',x.t||''])]))}
+if(v=='mer')h+=`<h2>Orden de mérito ${R[bim]} Bimestre</h2>`+podio(filas(bim))+grid(['Alumno','Puesto','Puntaje cursos','Puntaje 2','Puntaje final'],filas(bim).filter(x=>x.t).sort((a,b)=>b.t-a.t).map(x=>[x.n+(x.falta?' ⚠️':''),x.m+'°',x.p1,x.p2,x.t]))+'<p>⚠️ = le faltan notas.</p>';
+if(v=='fin'){const cc=Object.keys(D.cursos);h+='<h2>Registro final de todos los cursos</h2><p>Desliza hacia el costado para ver más cursos.</p>';
+h+=grid(['Alumno',...cc.flatMap(c=>[...R.map(r=>c+' '+r),c+' PROM'])],S.n.map(n=>[n,...cc.flatMap(c=>anual(c,n))]))}
+if(v=='xls')h+=`<h2>Descargar en Excel</h2><p>Incluye consolidados, orden de mérito, registro final y un registro por curso.</p>${btn('📥 Descargar mi Excel','bajar(this)','full on')}`;
+if(v=='aj')h+=btn('💾 Guardar respaldo en archivo',"guardar(new Blob([JSON.stringify(S)],{type:'application/json'}),'respaldo-notas.json')",'full')+`<h2>Cargar mis datos</h2><input type="file" class="full" accept=".json,application/json" onchange="cargar(this)">`+(hayCopia()?btn('↩️ Recuperar lo que borré','deshacer()','full'):'')+btn('🗑️ Borrar todos los registros',"go('del')",'full C')+`<h2>Mis alumnos (uno por línea)</h2><textarea id="al">${S.n.join('\n')}</textarea>${btn('Guardar lista',"S.n=al.value.split('\\n').map(x=>x.trim()).filter(x=>x);save();go('home')",'full on')}<h2>Respaldo de notas</h2>${btn('Copiar respaldo',"navigator.clipboard.writeText(JSON.stringify(S)).then(()=>this.textContent='✅ Copiado')",'full')}<textarea id="re" placeholder="Pega aquí un respaldo para recuperarlo"></textarea>${btn('Recuperar respaldo',"try{const x=JSON.parse(re.value);if(!x.n||!x.v)throw 0;S={cons:S.cons,fin:S.fin,sim:{},e:{},...x};save();go('home')}catch(e){this.textContent='Ese respaldo no es válido'}",'full')}`;
+nv.innerHTML=v=='est'||(v=='sim'&&!verM)?'':[['home','✏️','Calificar'],['res','🏆','Resultados'],['aj','⚙️','Ajustes']].map(([a,e,t])=>btn(`<i>${e}</i>${t}`,`go('${a}')`,v==a?'on':'')).join('');nv.style.display=nv.innerHTML?'flex':'none';
+m.innerHTML=(alerta?`<p class="C">${alerta}</p>`:'')+h}
+async function libro(){const W=new ExcelJS.Workbook(),th={style:'thin'};
+const fill=a=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+a}});
+function hoja(nom,titulo,head,rows,o={}){const s=W.addWorksheet(nom,{views:[{state:'frozen',xSplit:1,ySplit:6}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0}});
+['I.E.P. "REY SALOMÓN"','INICIAL - PRIMARIA · 5 AÑOS','Profesora: Carmen Huallasco Bendezú',titulo].forEach((x,i)=>{s.mergeCells(i+1,1,i+1,head.length);const c=s.getCell(i+1,1);c.value=x;c.font={bold:true,size:i?11:14};c.alignment={horizontal:'center'}});
+s.getCell(4,1).fill=fill('FFFF00');
+head.forEach((x,i)=>{const c=s.getCell(6,i+1);c.value=x;c.font={bold:true,size:9};c.alignment={textRotation:i?90:0,vertical:'middle',horizontal:'center',wrapText:!i};if(o.col?.[i])c.fill=fill(o.col[i]);s.getColumn(i+1).width=i?(o.w||5):38});
+s.getRow(6).height=90;
+o.grupos?.forEach(([a,b,t,col])=>{s.mergeCells(5,a,5,b);const c=s.getCell(5,a);c.value=t;c.fill=fill(col);c.font={bold:true,size:9};c.alignment={horizontal:'center'}});
+rows.forEach((r,j)=>r.forEach((v,i)=>{const c=s.getCell(7+j,i+1);c.value=v??null;c.alignment={horizontal:i?'center':'left'};if(o.col?.[i])c.fill=fill(o.col[i])}));
+for(let j=6;j<=6+rows.length;j++)for(let i=1;i<=head.length;i++)s.getCell(j,i).border={top:th,left:th,bottom:th,right:th};return s}
+const L=n=>(n>26?String.fromCharCode(64+Math.floor((n-1)/26)):'')+String.fromCharCode(65+(n-1)%26);
+const q=QS(),n1=q.length+2,n2=n1+5;
+R.forEach((r,b)=>{const f=filas(b);
+const col={[n1-1]:'BFBFBF',[n2-1]:'BFBFBF',[n2]:'F8CBAD'};
+hoja(`CONSOLIDADO ${r} BIM`,`${r} BIMESTRE`,['NOMBRES Y APELLIDOS',...q,'PUNTAJE 1',...CON,'PUNTAJE 2','PUNTAJE FINAL'],f.map((x,j)=>{const y=7+j;return[x.n,...x.a,{formula:`SUM(B${y}:${L(n1-1)}${y})`,result:x.p1},...x.k,{formula:`SUM(${L(n1+1)}${y}:${L(n1+4)}${y})`,result:x.p2},{formula:`${L(n1)}${y}+${L(n2)}${y}`,result:x.t}]}),{col});
+hoja(`MERITO ${r} BIM`,`ORDEN DE MÉRITO - ${r} BIMESTRE`,['NOMBRES Y APELLIDOS','PUESTO','PUNTAJE 1','PUNTAJE 2','PUNTAJE FINAL'],f.filter(x=>x.t).sort((a,b)=>b.t-a.t).map(x=>[x.n,x.m,x.p1,x.p2,x.t]),{w:12,col:{4:'F8CBAD'}})});
+R.forEach((r,b)=>{const f=simL(b);if(f.length)hoja(`SIMULACRO ${r} BIM`,`SIMULACRO - ${r} BIMESTRE (0 a 40)`,['NOMBRES Y APELLIDOS','PUESTO','PUNTAJE'],f.map(x=>[x.n,x.m,x.t]),{w:12})});
+const cc=Object.keys(D.cursos),P=['FF9999','CC99FF','66FFCC','FF99CC','99FF99','FFFF66','DDEBF7','BFBFBF','F4B183','C65911'];
+const col={},g=[];cc.forEach((c,i)=>{col[5+i*5]='FFFF00';g.push([2+i*5,6+i*5,c.toUpperCase(),P[i%10]])});
+hoja('REGISTRO FINAL','REGISTRO AUXILIAR FINAL',['NOMBRES Y APELLIDOS',...cc.flatMap(()=>['I BIM','II BIM','III BIM','IV BIM','PROM. A.'])],S.n.map(n=>[n,...cc.flatMap(c=>anual(c,n))]),{col,grupos:g,w:4});
+cc.forEach(c=>{const ks=D.cursos[c],w=ks.length+1,col={},g=[];R.forEach((r,b)=>{col[w*(b+1)]='D9D9D9';g.push([2+w*b,1+w*(b+1),r+' BIMESTRE',['FFFF00','33FF33','CC66FF','00B0F0'][b]])});
+hoja(c.toUpperCase().slice(0,31),c.toUpperCase(),['NOMBRES Y APELLIDOS',...R.flatMap(()=>[...ks,'PROM. F'])],S.n.map((n,j)=>[n,...R.flatMap((_,b)=>{const a=ks.map(k=>get(c,k,n,b)??null),p=prom(c,n,b),x=2+w*b;return[...a,p==null?null:{formula:`AVERAGE(${L(x)}${7+j}:${L(x+ks.length-1)}${7+j})`,result:p}]})]),{col,grupos:g})});
+W.eachSheet(s=>s.eachRow(r=>r.eachCell(c=>{if(c.value?.formula&&c.value.result%1)c.numFmt='0.0'})));
+return W.xlsx.writeBuffer()}
+function guardar(data,nombre){const l=document.createElement('a');l.href=URL.createObjectURL(data);l.download=nombre;document.body.appendChild(l);l.click();l.remove()}
+async function bajar(b){try{guardar(new Blob([await libro()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Registros_Inicial.xlsx');b.textContent='✅ Listo'}catch(e){b.textContent='No se descargó. Toca para intentar otra vez'}}
+async function cargar(i){try{const x=JSON.parse(await i.files[0].text());if(!x.n||!x.v)throw 0;S={cons:S.cons,fin:S.fin,sim:{},e:{},...x};save();go('home')}catch(e){alerta='Ese archivo no es válido';draw()}}
+let c0='';try{c0=localStorage.getItem('clave')||''}catch(e){}c0?entrar(c0):pedir();
+</script></body></html>
